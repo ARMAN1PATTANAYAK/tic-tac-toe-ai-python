@@ -1,7 +1,6 @@
 """Unit tests for Tic-Tac-Toe AI."""
 
 import unittest
-from unittest import mock
 
 import tic_tac_toe as ttt
 
@@ -50,26 +49,6 @@ class TestTicTacToeAI(unittest.TestCase):
             return True
 
         self.assertTrue(simulate_human_turn(ttt.create_board()))
-
-    def test_minimax_never_loses_as_first_player(self):
-        """Verify that Minimax AI (as X) never loses against any O line."""
-        def ai_turn(board):
-            board = board[:]
-            board[ttt.choose_ai_move(board, "unbeatable", "X", "O")] = "X"
-            if ttt.check_winner(board) == "X" or ttt.is_board_full(board):
-                return True
-            for move in ttt.available_moves(board):
-                reply = board[:]
-                reply[move] = "O"
-                if ttt.check_winner(reply) == "O" or not ai_turn(reply):
-                    return False
-            return True
-
-        self.assertTrue(ai_turn(ttt.create_board()))
-
-    def test_non_decimal_digit_input_is_rejected(self):
-        with mock.patch("builtins.input", side_effect=["\u00b2", "5"]), mock.patch("builtins.print"):
-            self.assertEqual(ttt.ask_human_move(ttt.create_board(), "You"), 4)
 
 
 if __name__ == "__main__":

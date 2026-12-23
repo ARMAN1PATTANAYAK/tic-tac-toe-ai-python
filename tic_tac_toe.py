@@ -143,7 +143,7 @@ def ask_human_move(board: List[str], player_label: str) -> int:
     valid = available_moves(board)
     while True:
         raw = input(f"{player_label}, choose position (1-9): ").strip()
-        if not raw.isdecimal():
+        if not raw.isdigit():
             print("Please enter a number from 1 to 9.")
             continue
         pos = int(raw) - 1
@@ -249,7 +249,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (KeyboardInterrupt, EOFError):
-        print("\nThanks for playing!")
+    main()
